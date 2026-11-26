@@ -1,10 +1,16 @@
 #!/usr/bin/env python
 
 import json
+import os
+from pathlib import Path
+
 import requests
 
-# OpenWeather API key (replace with your own API key)
-api_key = "25a376cb5b9e5550fe6f53290a62c8cc"
+# OpenWeather API key: set OPENWEATHER_API_KEY, or put the key in
+# ~/.config/openweather/api_key (keep that file out of git).
+api_key = os.environ.get("OPENWEATHER_API_KEY") or (
+    Path.home() / ".config/openweather/api_key"
+).read_text().strip()
 
 # OpenWeather API endpoint for current weather
 api_endpoint = "https://api.openweathermap.org/data/2.5/weather"
@@ -37,7 +43,7 @@ weather_icons = {
 # API request parameters
 params = {
     "id": 792680,
-    "appid": "25a376cb5b9e5550fe6f53290a62c8cc",
+    "appid": api_key,
     "units": "metric",  # Use "imperial" for Fahrenheit
 }
 
